@@ -1,0 +1,24 @@
+[
+  {
+    "id": "example-senior-java-developer",
+    "title": "Senior Java Developer (Example)",
+    "location": "Noida",
+    "experience": "5–8 years",
+    "type": "Full-time",
+    "budget": "Example listing: budget shared on request",
+    "description": "This is a sample listing that shows how roles will appear on this page. Replace it in data/jobs.json with a live mandate.",
+    "postedAt": "2026-12-08",
+    "example": true
+  },
+  {
+    "id": "example-sap-fico-consultant",
+    "title": "SAP FICO Consultant (Example)",
+    "location": "Remote",
+    "experience": "4–7 years",
+    "type": "C2C",
+    "budget": "Example listing: budget shared on request",
+    "description": "This is a sample contract listing that shows how C2C roles will appear. Replace it in data/jobs.json with a live mandate.",
+    "postedAt": "2026-12-02",
+    "example": true
+  }
+]

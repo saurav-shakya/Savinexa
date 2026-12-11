@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1e2761;
+  --color-navy-950: #11163a;
+  --color-navy-800: #2a3478;
+  --color-navy-50: #f1f2f8;
+  --color-ink: #12173a;
+  --color-muted: #4a5074; /* 8.2:1 on white */
+  --color-line: #e3e5ef;
+  --color-paper: #fbfaf7;
+  --color-accent: #f5a524; /* amber, used as a fill with navy text (7.4:1) */
+  --color-accent-soft: #fdf0d8;
+  --color-accent-ink: #94520a; /* amber for text on white (5.6:1) */
+
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-navy;
+    font-optical-sizing: auto;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-accent);
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-navy);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Subtle line grid used behind the hero and section headers */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+}
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Scroll reveal: content is only hidden when motion is allowed and JS has run */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero flow: Talent -> Strategy -> Right People -> Business Growth */
+@keyframes flow-node {
+  0%,
+  100% {
+    background-color: #fff;
+    color: var(--color-navy);
+    border-color: var(--color-line);
+  }
+  8%,
+  22% {
+    background-color: var(--color-navy);
+    color: #fff;
+    border-color: var(--color-navy);
+  }
+  30% {
+    background-color: #fff;
+    color: var(--color-navy);
+    border-color: var(--color-line);
+  }
+}
+@keyframes flow-line {
+  0% {
+    transform: scaleX(0);
+  }
+  20%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes flow-line-y {
+  0% {
+    transform: scaleY(0);
+  }
+  20%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-node {
+    animation: flow-node 8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 2s);
+  }
+  .flow-line > span {
+    animation: flow-line 8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 2s + 0.6s);
+  }
+  @media (max-width: 767px) {
+    .flow-line > span {
+      animation-name: flow-line-y;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-line > span {
+    transform: none !important;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(17 22 58 / 0.55);
+  backdrop-filter: blur(2px);
+}
