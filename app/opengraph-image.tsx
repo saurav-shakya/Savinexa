@@ -1,10 +1,13 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "SaviNexa Talent Solution: The right people move business forward.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), "public/logo-mark.png"))).toString("base64")}`;
   const steps = ["Talent", "Strategy", "Right People", "Business Growth"];
   return new ImageResponse(
     (
@@ -25,9 +28,11 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, fontFamily: "sans-serif" }}>
-          <div style={{ width: 44, height: 44, borderRadius: 10, background: "#f5a524" }} />
+          <div style={{ width: 64, height: 64, borderRadius: 14, background: "white", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <img src={logo} width={46} height={40} alt="" />
+          </div>
           <span style={{ fontWeight: 700 }}>SaviNexa</span>
-          <span style={{ opacity: 0.7, fontSize: 22, letterSpacing: 4 }}>TALENT SOLUTION</span>
+          <span style={{ opacity: 0.7, fontSize: 22, letterSpacing: 4 }}>TALENT & HIRING SOLUTIONS</span>
         </div>
         <div style={{ display: "flex", fontSize: 84, lineHeight: 1.05, maxWidth: 980 }}>
           The right people move business forward.
